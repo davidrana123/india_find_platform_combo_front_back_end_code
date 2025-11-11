@@ -1,4 +1,21 @@
 /* Global Styles */
+
+/* CSS Variables - IndiaFind Color Scheme */
+:root {
+  --primary-dark-blue: #001C4A;
+  --primary-orange: #FFA500;
+  --primary-green: #017967;
+  --secondary-green: #2e8b57;
+  --bright-green: #3bb143;
+  --light-orange: #fda172;
+  --bg-light-gray: #F4F6FA;
+  --bg-medium-gray: #E9EEF5;
+  --bg-lighter-gray: #F0F3F8;
+  --white: #ffffff;
+  --text-dark: #001C4A;
+  --text-light: rgba(0, 28, 74, 0.8);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -11,7 +28,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #FFA500;
+  background-color: var(--primary-orange);
 }
 
 /* App Container */
