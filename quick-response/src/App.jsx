@@ -1,49 +1,62 @@
-import { useState } from 'react';
-import ChatInterface from './components/ChatInterface';
-import TodoList from './components/TodoList';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
+import { setBusinesses } from './store/businessesSlice';
+import { setReviews } from './store/reviewsSlice';
+import { mockBusinesses, mockReviews } from './data/mockData';
+
+// Components
+import Header from './components/common/Header';
+import Footer from './components/common/Footer';
+import Toast from './components/common/Toast';
+import Modal from './components/common/Modal';
+import Loader from './components/common/Loader';
+
+// Pages
+import HomePage from './pages/HomePage';
+import SearchResults from './pages/SearchResults';
+import BusinessDetail from './pages/BusinessDetail';
+import BusinessRegistration from './pages/BusinessRegistration';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
+import AdminPanel from './pages/AdminPanel';
+import PaymentPage from './pages/PaymentPage';
+
 import './styles/global.css';
 
 function App() {
-  const [activeTab, setActiveTab] = useState('chat');
+  const dispatch = useDispatch();
+
+  // Load mock data on app start
+  useEffect(() => {
+    dispatch(setBusinesses(mockBusinesses));
+    dispatch(setReviews(mockReviews));
+  }, [dispatch]);
 
   return (
-    <div className="app-container">
-      <div className="app-wrapper">
-        {/* Header */}
-        <header className="app-header">
-          <h1 className="app-title">Quick Response</h1>
-          <p className="app-subtitle">Chat App with Todo Management</p>
-        </header>
-
-        {/* Tab Navigation */}
-        <div className="tab-navigation">
-          <div className="tab-container">
-            <button
-              onClick={() => setActiveTab('chat')}
-              className={`tab-button ${activeTab === 'chat' ? 'active' : ''}`}
-            >
-              Chat
-            </button>
-            <button
-              onClick={() => setActiveTab('todos')}
-              className={`tab-button ${activeTab === 'todos' ? 'active' : ''}`}
-            >
-              Todo List
-            </button>
-          </div>
-        </div>
-
-        {/* Content Area */}
-        <div className="content-area">
-          {activeTab === 'chat' ? <ChatInterface /> : <TodoList />}
-        </div>
-
-        {/* Footer */}
-        <footer className="app-footer">
-          <p>Built with React, Redux Toolkit & CSS</p>
-        </footer>
+    <Router>
+      <div className="app">
+        <Header />
+        <Toast />
+        <Modal />
+        <Loader />
+        
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/search" element={<SearchResults />} />
+            <Route path="/business/:id" element={<BusinessDetail />} />
+            <Route path="/register-business" element={<BusinessRegistration />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/admin" element={<AdminPanel />} />
+            <Route path="/payment" element={<PaymentPage />} />
+          </Routes>
+        </main>
+        
+        <Footer />
       </div>
-    </div>
+    </Router>
   );
 }
 

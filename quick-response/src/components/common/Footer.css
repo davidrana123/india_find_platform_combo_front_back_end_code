@@ -1,0 +1,50 @@
+.footer {
+  background-color: #1f2937;
+  color: #fff;
+  margin-top: 4rem;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.footer-section h3,
+.footer-section h4 {
+  margin-bottom: 1rem;
+  color: #3b82f6;
+}
+
+.footer-section p {
+  margin: 0.5rem 0;
+  color: #d1d5db;
+  font-size: 0.9rem;
+}
+
+.footer-link {
+  display: block;
+  color: #d1d5db;
+  text-decoration: none;
+  margin: 0.5rem 0;
+  transition: color 0.2s;
+}
+
+.footer-link:hover {
+  color: #3b82f6;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1px solid #374151;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
