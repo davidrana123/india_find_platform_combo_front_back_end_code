@@ -21,7 +21,8 @@ const Header = () => {
       <div className="header-container">
         <div className="header-left">
           <Link to="/" className="logo">
-            <h1>LocalBiz</h1>
+            <img src="/images/Logo-with-out-background.png" alt="IndiaFind" className="logo-img" />
+            <h1>IndiaFind</h1>
           </Link>
         </div>
 

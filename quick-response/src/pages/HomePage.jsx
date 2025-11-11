@@ -41,9 +41,9 @@ const HomePage = () => {
       {/* Hero Section */}
       <section className="hero-section">
         <div className="hero-content">
-          <h1 className="hero-title">Discover Local Businesses Near You</h1>
+          <h1 className="hero-title">Discover Local Businesses Across India</h1>
           <p className="hero-subtitle">
-            Find the best tent houses, caterers, photographers, and more for your events
+            Find the best service providers for weddings, events, and celebrations
           </p>
           
           <form onSubmit={handleSearch} className="search-form">
@@ -56,13 +56,13 @@ const HomePage = () => {
             />
             <input
               type="text"
-              placeholder="Location (e.g., Jaipur)"
+              placeholder="Enter your city or location"
               value={locationText}
               onChange={(e) => setLocationText(e.target.value)}
               className="location-input"
             />
             <button type="submit" className="btn btn-primary search-btn">
-              Search
+              🔍 Search
             </button>
           </form>
         </div>

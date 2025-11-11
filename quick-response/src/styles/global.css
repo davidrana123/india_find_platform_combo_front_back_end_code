@@ -11,6 +11,7 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: #FFA500;
 }
 
 /* App Container */
@@ -109,30 +110,32 @@ body {
 }
 
 .btn-primary {
-  background-color: #3b82f6;
+  background-color: #001C4A;
   color: white;
 }
 
 .btn-primary:hover {
-  background-color: #2563eb;
+  background-color: #002855;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 28, 74, 0.3);
 }
 
 .btn-success {
-  background-color: #10b981;
+  background-color: #017967;
   color: white;
 }
 
 .btn-success:hover {
-  background-color: #059669;
+  background-color: #015a4e;
 }
 
 .btn-warning {
-  background-color: #f59e0b;
+  background-color: #FFA500;
   color: white;
 }
 
 .btn-warning:hover {
-  background-color: #d97706;
+  background-color: #ff8c00;
 }
 
 .btn-danger {
@@ -151,6 +154,27 @@ body {
 
 .btn-secondary:hover {
   background-color: #4b5563;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: #001C4A;
+  border: 2px solid #001C4A;
+}
+
+.btn-outline:hover {
+  background-color: #001C4A;
+  color: white;
+}
+
+.btn-sm {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.875rem;
+}
+
+.btn-large {
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
 }
 
 /* Card Styles */
@@ -173,6 +197,61 @@ body {
 }
 
 .input-field:focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  border-color: #001C4A;
+  box-shadow: 0 0 0 3px rgba(0, 28, 74, 0.1);
+}
+
+textarea.input-field {
+  resize: vertical;
+  min-height: 100px;
+}
+
+select.input-field {
+  cursor: pointer;
+}
+
+/* Form Group */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #374151;
+  font-weight: 500;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Status Badge */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-badge.open {
+  background-color: #017967;
+  color: white;
+}
+
+.status-badge.closed {
+  background-color: #6b7280;
+  color: white;
+}
+
+/* Verified Badge */
+.verified-badge {
+  background-color: #017967;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
