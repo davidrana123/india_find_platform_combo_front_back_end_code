@@ -1,3 +1,6 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Main entry CSS file */
+/* Global styles are imported from styles/global.css */
