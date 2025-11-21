@@ -92,7 +92,7 @@
 /* Categories Section */
 .categories-section {
   padding: 4rem 2rem;
-  background-color: #2e8b57;
+  background-color: var(--primary-orange);
 }
 
 .container {

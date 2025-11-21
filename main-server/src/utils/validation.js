@@ -26,14 +26,14 @@ export const registerSchema = Joi.object({
 });
 
 export const loginSchema = Joi.object({
-  email: Joi.string().email(),
+  email: Joi.string(), // Accept any string (username or email)
   phone: Joi.string().pattern(/^[6-9]\d{9}$/),
   password: Joi.string().required().messages({
     'string.empty': 'Password is required',
   }),
 }).xor('email', 'phone').messages({
-  'object.missing': 'Please provide either email or phone',
-  'object.xor': 'Please provide either email or phone, not both',
+  'object.missing': 'Please provide either username/email or phone',
+  'object.xor': 'Please provide either username/email or phone, not both',
 });
 
 /**
@@ -143,5 +143,33 @@ export const updateLeadStatusSchema = Joi.object({
 export const objectIdSchema = Joi.object({
   id: Joi.string().pattern(/^[0-9a-fA-F]{24}$/).required().messages({
     'string.pattern.base': 'Invalid ID format',
+  }),
+});
+
+/**
+ * Message/Chat Validation Schemas
+ */
+export const sendMessageSchema = Joi.object({
+  receiverId: Joi.string().pattern(/^[0-9a-fA-F]{24}$/).required().messages({
+    'string.pattern.base': 'Invalid receiver ID format',
+    'string.empty': 'Receiver ID is required',
+  }),
+  businessId: Joi.string().pattern(/^[0-9a-fA-F]{24}$/).required().messages({
+    'string.pattern.base': 'Invalid business ID format',
+    'string.empty': 'Business ID is required',
+  }),
+  message: Joi.string().min(1).max(5000).required().messages({
+    'string.empty': 'Message cannot be empty',
+    'string.max': 'Message cannot exceed 5000 characters',
+  }),
+  messageType: Joi.string().valid('text', 'image', 'video', 'audio', 'file', 'voice-call', 'video-call', 'system').default('text'),
+  mediaUrl: Joi.string().uri(),
+  replyTo: Joi.string().pattern(/^[0-9a-fA-F]{24}$/),
+});
+
+export const markReadSchema = Joi.object({
+  messageIds: Joi.array().items(Joi.string().pattern(/^[0-9a-fA-F]{24}$/)).min(1).required().messages({
+    'array.empty': 'Message IDs array cannot be empty',
+    'array.min': 'At least one message ID is required',
   }),
 });

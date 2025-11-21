@@ -12,32 +12,32 @@ dotenv.config();
 // Sample data
 const sampleUsers = [
   {
-    name: 'Admin User',
-    email: 'admin@indiafind.com',
+    name: 'Demo User',
+    email: 'demo@indiafind.com',
     phone: '9876543210',
-    password: 'admin123',
-    role: 'admin',
+    password: 'password',
+    role: 'business',
   },
   {
-    name: 'Raj Tent House',
-    email: 'raj@tenthouse.com',
+    name: 'Demo User 2',
+    email: 'demo2@indiafind.com',
     phone: '9876543211',
-    password: 'password123',
+    password: 'password2',
     role: 'business',
   },
   {
-    name: 'Shalini Caterers',
-    email: 'shalini@caterers.com',
+    name: 'Demo User 3',
+    email: 'demo3@indiafind.com',
     phone: '9876543212',
-    password: 'password123',
+    password: 'password3',
     role: 'business',
   },
   {
-    name: 'John Customer',
-    email: 'john@customer.com',
+    name: 'Owner Admin',
+    email: 'du@indiafind.com',
     phone: '9876543213',
-    password: 'password123',
-    role: 'user',
+    password: 'du123456',
+    role: 'admin',
   },
 ];
 
@@ -56,9 +56,9 @@ const sampleBusinesses = [
     },
     priceRange: '₹₹₹',
     contactInfo: {
-      phone: '9876543211',
-      email: 'raj@tenthouse.com',
-      whatsapp: '9876543211',
+      phone: '9876543210',
+      email: 'demo@indiafind.com',
+      whatsapp: '9876543210',
       website: 'https://royaltenthouse.com',
     },
     featured: true,
@@ -66,49 +66,50 @@ const sampleBusinesses = [
     status: 'approved',
   },
   {
-    name: 'Shalini Caterers & Decorators',
+    name: 'Golden Events & Catering',
     category: 'caterers',
-    description: 'Professional catering services with a wide variety of cuisines. We specialize in traditional Rajasthani, North Indian, and South Indian dishes.',
-    services: ['Veg Catering', 'Non-Veg Catering', 'Live Counters', 'Desserts', 'Welcome Drinks'],
+    description: 'Professional catering services for weddings, parties, and corporate events. Wide variety of cuisines available.',
+    services: ['Wedding Catering', 'Corporate Events', 'Party Catering', 'Live Counters', 'Buffet Setup'],
     address: {
-      street: '456 Park Street',
-      area: 'Malviya Nagar',
+      street: '456 MG Road',
+      area: 'Civil Lines',
       city: 'Jaipur',
       state: 'Rajasthan',
-      pincode: '302017',
+      pincode: '302006',
     },
     priceRange: '₹₹',
     contactInfo: {
-      phone: '9876543212',
-      email: 'shalini@caterers.com',
-      whatsapp: '9876543212',
+      phone: '9876543211',
+      email: 'demo2@indiafind.com',
+      whatsapp: '9876543211',
+      website: 'https://goldenevents.com',
     },
-    featured: true,
-    verified: true,
-    status: 'approved',
+    featured: false,
+    verified: false,
+    status: 'pending',
   },
   {
-    name: 'Dream Wedding Photographers',
+    name: 'Shubh Photography Studio',
     category: 'photographers',
-    description: 'Capturing your special moments with artistic photography and cinematic videography.',
-    services: ['Wedding Photography', 'Pre-Wedding Shoot', 'Candid Photography', 'Drone Shots', 'Album Design'],
+    description: 'Capture your special moments with our professional photography services. Wedding, pre-wedding, and event photography.',
+    services: ['Wedding Photography', 'Pre-Wedding Shoots', 'Event Coverage', 'Drone Photography', 'Candid Photography'],
     address: {
-      street: '789 Commercial Complex',
+      street: '789 MI Road',
       area: 'C-Scheme',
       city: 'Jaipur',
       state: 'Rajasthan',
       pincode: '302001',
     },
-    priceRange: '₹₹₹₹',
+    priceRange: '₹₹₹',
     contactInfo: {
-      phone: '9876543214',
-      email: 'info@dreamwedding.com',
-      whatsapp: '9876543214',
-      website: 'https://dreamwedding.com',
+      phone: '9876543212',
+      email: 'demo3@indiafind.com',
+      whatsapp: '9876543212',
+      website: 'https://shubhphotography.com',
     },
     featured: false,
     verified: true,
-    status: 'approved',
+    status: 'pending',
   },
 ];
 
@@ -116,10 +117,6 @@ const sampleReviews = [
   {
     rating: 5,
     comment: 'Excellent service! They decorated our wedding beautifully. Highly recommended!',
-  },
-  {
-    rating: 4,
-    comment: 'Good food quality and presentation. Staff was professional and courteous.',
   },
 ];
 
@@ -158,9 +155,9 @@ const seedData = async () => {
     console.log(`✅ Created ${users.length} users\n`);
 
     // Assign business owners
-    sampleBusinesses[0].ownerId = users[1]._id; // Raj Tent House
-    sampleBusinesses[1].ownerId = users[2]._id; // Shalini Caterers
-    sampleBusinesses[2].ownerId = users[1]._id; // Dream Wedding (Raj)
+    sampleBusinesses[0].ownerId = users[0]._id; // Demo User -> Royal Tent House
+    sampleBusinesses[1].ownerId = users[1]._id; // Demo User 2 -> Golden Events
+    sampleBusinesses[2].ownerId = users[2]._id; // Demo User 3 -> Shubh Photography
 
     // Create businesses
     console.log('🏢 Creating businesses...');
@@ -168,15 +165,14 @@ const seedData = async () => {
     console.log(`✅ Created ${businesses.length} businesses\n`);
 
     // Update users with businessId
-    await User.findByIdAndUpdate(users[1]._id, { businessId: businesses[0]._id });
-    await User.findByIdAndUpdate(users[2]._id, { businessId: businesses[1]._id });
+    await User.findByIdAndUpdate(users[0]._id, { businessId: businesses[0]._id });
+    await User.findByIdAndUpdate(users[1]._id, { businessId: businesses[1]._id });
+    await User.findByIdAndUpdate(users[2]._id, { businessId: businesses[2]._id });
 
     // Create reviews
     console.log('⭐ Creating reviews...');
     sampleReviews[0].businessId = businesses[0]._id;
-    sampleReviews[0].userId = users[3]._id; // John Customer
-    sampleReviews[1].businessId = businesses[1]._id;
-    sampleReviews[1].userId = users[3]._id;
+    sampleReviews[0].userId = users[0]._id;
 
     const reviews = await Review.create(sampleReviews);
     console.log(`✅ Created ${reviews.length} reviews\n`);
@@ -184,7 +180,7 @@ const seedData = async () => {
     // Create leads
     console.log('📋 Creating leads...');
     sampleLeads[0].businessId = businesses[0]._id;
-    sampleLeads[0].userId = users[3]._id;
+    sampleLeads[0].userId = users[0]._id;
 
     const leads = await Lead.create(sampleLeads);
     console.log(`✅ Created ${leads.length} leads\n`);
@@ -198,15 +194,18 @@ const seedData = async () => {
     console.log(`   - Leads: ${leads.length}`);
     console.log('================================================\n');
     console.log('🔐 Sample Login Credentials:\n');
-    console.log('Admin:');
-    console.log('  Email: admin@indiafind.com');
-    console.log('  Password: admin123\n');
-    console.log('Business Owner (Raj):');
-    console.log('  Email: raj@tenthouse.com');
-    console.log('  Password: password123\n');
-    console.log('Customer:');
-    console.log('  Email: john@customer.com');
-    console.log('  Password: password123\n');
+    console.log('Demo User 1:');
+    console.log('  Username: demo');
+    console.log('  Password: password\n');
+    console.log('Demo User 2:');
+    console.log('  Username: demo2');
+    console.log('  Password: password2\n');
+    console.log('Demo User 3:');
+    console.log('  Username: demo3');
+    console.log('  Password: password3\n');
+    console.log('Owner/Admin:');
+    console.log('  Username: du');
+    console.log('  Password: du123456\n');
     console.log('================================================\n');
 
     process.exit(0);

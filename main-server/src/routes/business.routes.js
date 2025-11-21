@@ -7,6 +7,7 @@ import {
   deleteBusiness,
   getMyBusinesses,
   getFeaturedBusinesses,
+  updateBusinessStatus,
 } from '../controllers/business.controller.js';
 import { protect, authorize, isBusinessOwner, optionalAuth } from '../middlewares/auth.middleware.js';
 import { validate, validateQuery } from '../middlewares/validator.middleware.js';
@@ -19,8 +20,8 @@ import { ROLES } from '../config/constants.js';
 
 const router = express.Router();
 
-// Public routes
-router.get('/', validateQuery(searchBusinessSchema), getBusinesses);
+// Public routes (optionalAuth allows both public and authenticated access)
+router.get('/', optionalAuth, validateQuery(searchBusinessSchema), getBusinesses);
 router.get('/featured/list', getFeaturedBusinesses);
 router.get('/:id', optionalAuth, getBusiness);
 
@@ -34,6 +35,14 @@ router.post(
 );
 
 router.get('/my/listings', protect, getMyBusinesses);
+
+// Admin only routes
+router.patch(
+  '/:id/status',
+  protect,
+  authorize(ROLES.ADMIN),
+  updateBusinessStatus
+);
 
 // Business owner/admin only
 router.put(

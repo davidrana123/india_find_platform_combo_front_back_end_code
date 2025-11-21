@@ -1,7 +1,9 @@
 import dotenv from 'dotenv';
+import { createServer } from 'http';
 import app from './app.js';
 import connectDB from './config/db.js';
 import logger from './config/logger.js';
+import { initializeSocket } from './config/socket.js';
 
 // Load environment variables
 dotenv.config();
@@ -21,8 +23,17 @@ connectDB();
 // Server port
 const PORT = process.env.PORT || 5000;
 
+// Create HTTP server
+const httpServer = createServer(app);
+
+// Initialize Socket.IO
+const io = initializeSocket(httpServer);
+
+// Make io accessible to routes via app
+app.set('io', io);
+
 // Start server
-const server = app.listen(PORT, () => {
+httpServer.listen(PORT, () => {
   console.log('');
   console.log('================================================');
   console.log('🚀 IndiaFind Backend Server');
@@ -42,7 +53,7 @@ process.on('unhandledRejection', (err) => {
   console.error(err.stack);
   
   // Close server & exit process
-  server.close(() => {
+  httpServer.close(() => {
     process.exit(1);
   });
 });
@@ -59,9 +70,9 @@ process.on('uncaughtException', (err) => {
 // Graceful shutdown
 process.on('SIGTERM', () => {
   logger.info('SIGTERM signal received: closing HTTP server');
-  server.close(() => {
+  httpServer.close(() => {
     logger.info('HTTP server closed');
   });
 });
 
-export default server;
+export default httpServer;

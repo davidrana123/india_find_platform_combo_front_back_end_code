@@ -53,9 +53,16 @@ export const register = asyncHandler(async (req, res) => {
 export const login = asyncHandler(async (req, res) => {
   const { email, phone, password } = req.body;
 
+  // Trim whitespace from inputs
+  const trimmedEmail = email?.trim();
+  const trimmedPhone = phone?.trim();
+
   // Find user by email or phone
+  // If email doesn't contain @, treat it as a simple username and append @indiafind.com
+  const emailToSearch = trimmedEmail && !trimmedEmail.includes('@') ? `${trimmedEmail}@indiafind.com` : trimmedEmail;
+  
   const user = await User.findOne({
-    $or: [{ email }, { phone }],
+    $or: [{ email: emailToSearch }, { phone: trimmedPhone }],
   }).select('+password');
 
   if (!user) {

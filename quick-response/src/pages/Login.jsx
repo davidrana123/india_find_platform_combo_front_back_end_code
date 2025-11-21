@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { loginUser } from '../store/authSlice';
 import { showToast } from '../store/uiSlice';
+import { loginAPI } from '../services/api';
 import './Login.css';
 
 const Login = () => {
@@ -12,8 +13,9 @@ const Login = () => {
   const [formData, setFormData] = useState({
     username: '',
     password: '',
-    role: 'business',
   });
+
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -22,37 +24,51 @@ const Login = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // Mock authentication
-    // In real app, you would validate against backend
-    if (formData.username && formData.password) {
-      const user = {
-        id: `u_${Date.now()}`,
-        name: formData.username,
-        phone: '9876543210',
-      };
+    // Trim whitespace from inputs
+    const trimmedUsername = formData.username.trim();
+    const trimmedPassword = formData.password.trim();
+    
+    if (!trimmedUsername || !trimmedPassword) {
+      dispatch(showToast({
+        message: 'Please enter username and password',
+        type: 'error',
+      }));
+      return;
+    }
 
-      dispatch(loginUser({ user, role: formData.role }));
+    setIsLoading(true);
+
+    try {
+      const response = await loginAPI({
+        username: trimmedUsername,
+        password: trimmedPassword
+      });
+      
+      // Update Redux store with user data
+      dispatch(loginUser({ 
+        user: response.data.user, 
+        role: response.data.user.role 
+      }));
+      
       dispatch(showToast({
         message: 'Login successful!',
         type: 'success',
       }));
 
-      // Redirect based on role
-      if (formData.role === 'admin') {
-        navigate('/admin');
-      } else if (formData.role === 'business') {
-        navigate('/dashboard');
-      } else {
-        navigate('/');
-      }
-    } else {
+      // Redirect to dashboard
+      navigate('/dashboard');
+      
+    } catch (error) {
+      console.error('Login error:', error);
       dispatch(showToast({
-        message: 'Please enter username and password',
+        message: error.message || 'Login failed. Please check your credentials.',
         type: 'error',
       }));
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -90,22 +106,12 @@ const Login = () => {
               />
             </div>
 
-            <div className="form-group">
-              <label>Login As</label>
-              <select
-                name="role"
-                value={formData.role}
-                onChange={handleChange}
-                className="input-field"
-              >
-                <option value="business">Business Owner</option>
-                <option value="user">Customer</option>
-                <option value="admin">Admin</option>
-              </select>
-            </div>
-
-            <button type="submit" className="btn btn-primary btn-large">
-              Login
+            <button 
+              type="submit" 
+              className="btn btn-primary btn-large"
+              disabled={isLoading}
+            >
+              {isLoading ? 'Logging in...' : 'Login'}
             </button>
 
             <div className="login-footer">
@@ -123,8 +129,10 @@ const Login = () => {
 
             <div className="demo-credentials">
               <p><strong>Demo Credentials:</strong></p>
-              <p>Username: demo</p>
-              <p>Password: password</p>
+              <p>Username: demo | Password: password</p>
+              <p>Username: demo2 | Password: password2</p>
+              <p>Username: demo3 | Password: password3</p>
+              <p><strong>Owner:</strong> du | du123456</p>
             </div>
           </form>
         </div>

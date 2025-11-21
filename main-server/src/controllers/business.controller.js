@@ -37,6 +37,7 @@ export const getBusinesses = asyncHandler(async (req, res) => {
     minRating,
     featured,
     verified,
+    status,
     page = 1,
     limit = 10,
     sortBy = 'rating',
@@ -44,7 +45,16 @@ export const getBusinesses = asyncHandler(async (req, res) => {
   } = req.query;
 
   // Build query
-  const query = { status: BUSINESS_STATUS.APPROVED };
+  const query = {};
+  
+  // Only filter by approved status if user is not admin or status is not explicitly requested
+  if (!req.user || req.user.role !== 'admin') {
+    query.status = BUSINESS_STATUS.APPROVED;
+  } else if (status) {
+    // Admin can filter by specific status
+    query.status = status;
+  }
+  // If admin and no status filter, show all businesses
 
   if (search) {
     query.$or = [
@@ -156,6 +166,31 @@ export const getMyBusinesses = asyncHandler(async (req, res) => {
   const businesses = await Business.find({ ownerId: req.user.id }).sort({ createdAt: -1 });
 
   return successResponse(res, { businesses, count: businesses.length }, 'Your businesses fetched successfully');
+});
+
+/**
+ * @desc    Update business status (approve/reject)
+ * @route   PATCH /api/v1/businesses/:id/status
+ * @access  Private (Admin only)
+ */
+export const updateBusinessStatus = asyncHandler(async (req, res) => {
+  const { status } = req.body;
+  
+  // Validate status
+  if (!Object.values(BUSINESS_STATUS).includes(status)) {
+    return errorResponse(res, HTTP_STATUS.BAD_REQUEST, 'Invalid status value');
+  }
+
+  const business = await Business.findById(req.params.id);
+
+  if (!business) {
+    return errorResponse(res, HTTP_STATUS.NOT_FOUND, 'Business not found');
+  }
+
+  business.status = status;
+  await business.save();
+
+  return successResponse(res, { business }, `Business status updated to ${status}`);
 });
 
 /**

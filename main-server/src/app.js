@@ -12,6 +12,7 @@ import businessRoutes from './routes/business.routes.js';
 import reviewRoutes from './routes/review.routes.js';
 import leadRoutes from './routes/lead.routes.js';
 import paymentRoutes from './routes/payment.routes.js';
+import messageRoutes from './routes/message.routes.js';
 
 // Create Express app
 const app = express();
@@ -40,10 +41,12 @@ if (process.env.NODE_ENV === 'development') {
 // Rate limiting
 const limiter = rateLimit({
   windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000, // 15 minutes
-  max: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS) || 100,
+  max: parseInt(process.env.RATE_LIMIT_MAX_REQUESTS) || 1000, // Increased to 1000 for development
   message: 'Too many requests from this IP, please try again later.',
   standardHeaders: true,
   legacyHeaders: false,
+  // Skip rate limiting in development
+  skip: (req) => process.env.NODE_ENV === 'development',
 });
 
 // Apply rate limiting to API routes
@@ -76,6 +79,7 @@ app.use(`/api/${API_VERSION}/businesses`, businessRoutes);
 app.use(`/api/${API_VERSION}/reviews`, reviewRoutes);
 app.use(`/api/${API_VERSION}/leads`, leadRoutes);
 app.use(`/api/${API_VERSION}/payments`, paymentRoutes);
+app.use(`/api/${API_VERSION}/messages`, messageRoutes);
 
 // 404 handler - must be after all routes
 app.use(notFound);
